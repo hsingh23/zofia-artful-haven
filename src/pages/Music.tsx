@@ -9,7 +9,7 @@ const Music = () => {
       year: "2024",
       description: "A journey through experimental soundscapes and innovative musical territories.",
       bandcampUrl: "https://zofiaa.bandcamp.com/album/novus",
-      albumId: "novus",
+      albumId: "2424352134",
       tracks: [
         "Opening Ritual",
         "Digital Dreams",
