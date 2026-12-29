@@ -2,12 +2,11 @@
 
 Personal artist website for **Zoofia**, an experimental musician. A
 single-page React application that presents music (with deep Bandcamp
-integration), merchandise, a blog with a mock MDX editor, and contact
-info — wrapped in a warm, Art Nouveau-inspired visual identity.
+integration), merchandise, a blog, and contact info — wrapped in a warm, Art Nouveau-inspired visual identity.
 
 The site is intentionally frontend-only: no backend, no database, no
-environment variables. All content (albums, posts, merch items) lives as
-literals inside the page components.
+environment variables. Albums and merch items live as literals inside the
+page components, blog posts in `src/data/blogPosts.ts`.
 
 ## Features
 
@@ -24,11 +23,10 @@ literals inside the page components.
 - **Merch** — product grid with limited-edition badges, sold-out
   overlays, category filter buttons, and a featured Supporter's Bundle.
 - **Blog** — searchable/filterable post list (categories: Process,
-  Music, Art, Personal) with three fully written articles, plus an
-  `/blog/edit` mock MDX editor gated by a simulated GitHub
-  token/repo form (nothing is persisted).
-- **Contact** — message form (toast confirmation), contact/social
-  links, FAQ, and an email-list signup with simulated loading.
+  Music, Art, Personal) with three fully written articles, each on its
+  own `/blog/:slug` page.
+- **Contact** — message form and email-list signup that open the visitor's
+  email app with the message filled in, contact/social links, and FAQ.
 - **Art Nouveau design system** — coral/amber/terracotta palette,
   gradient text and buttons, organic float/pulse animations, flowing
   link underlines, Crimson Text + DM Serif Display typography.
@@ -73,20 +71,21 @@ src/
   main.tsx              # entry — mounts App, imports index.css
   App.tsx               # providers + route table
   index.css             # Art Nouveau design system (CSS vars, component classes, keyframes)
-  pages/                # Home, Music, Merch, Blog, BlogEdit, Contact, NotFound (Index is an unused fallback)
+  pages/                # Home, Music, Merch, Blog, BlogPost, Contact, NotFound
   components/
     Navigation.tsx      # fixed left rail nav
     BandcampEmbed.tsx   # Bandcamp iframe wrapper
-    EmailSignup.tsx     # email-list CTA with simulated submit
+    EmailSignup.tsx     # email-list CTA, opens a prefilled email
     ui/                 # shadcn/ui primitives (button, card, dialog, ...)
   hooks/                # use-toast, use-mobile
-  lib/utils.ts          # cn() class merge helper
+  data/blogPosts.ts     # blog posts
+  lib/                  # cn(), blog Markdown parser, mail links
 public/
   _redirects            # Netlify SPA fallback: /* -> /index.html 200
   robots.txt, favicon.ico, placeholder.svg
 ```
 
-Routes: `/`, `/music`, `/merch`, `/blog`, `/blog/edit`, `/contact`,
+Routes: `/`, `/music`, `/merch`, `/blog`, `/blog/:slug`, `/contact`,
 plus a `*` catch-all (404). New routes must be registered **above** the
 catch-all in `src/App.tsx`.
 

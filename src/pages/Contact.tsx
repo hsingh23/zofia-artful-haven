@@ -5,15 +5,21 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, MapPin, Clock, ExternalLink, Send } from "lucide-react";
 import EmailSignup from "@/components/EmailSignup";
+import { CONTACT_EMAIL, mailtoUrl } from "@/lib/mailto";
 
 const Contact = () => {
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    window.location.href = mailtoUrl(
+      String(form.get("subject")),
+      `${form.get("message")}\n\n${form.get("name")}\n${form.get("email")}`
+    );
     toast({
-      title: "Message sent! 🎵",
-      description: "Thanks for reaching out. I'll get back to you soon!",
+      title: "One more step 🎵",
+      description: `Press send in your email app. If it didn't open, write to ${CONTACT_EMAIL}.`,
     });
   };
 
@@ -25,8 +31,8 @@ const Contact = () => {
     },
     {
       name: "Email",
-      url: "mailto:hello@zzzoofia.com",
-      description: "hello@zzzoofia.com"
+      url: `mailto:${CONTACT_EMAIL}`,
+      description: CONTACT_EMAIL
     }
   ];
 
@@ -59,6 +65,7 @@ const Contact = () => {
                   <Label htmlFor="name">Name</Label>
                   <Input
                     id="name"
+                    name="name"
                     type="text"
                     required
                     className="mt-2 border-2 rounded-xl"
@@ -69,6 +76,7 @@ const Contact = () => {
                   <Label htmlFor="email">Email</Label>
                   <Input
                     id="email"
+                    name="email"
                     type="email"
                     required
                     className="mt-2 border-2 rounded-xl"
@@ -81,6 +89,7 @@ const Contact = () => {
                 <Label htmlFor="subject">Subject</Label>
                 <Input
                   id="subject"
+                  name="subject"
                   type="text"
                   required
                   className="mt-2 border-2 rounded-xl"
@@ -92,6 +101,7 @@ const Contact = () => {
                 <Label htmlFor="message">Message</Label>
                 <Textarea
                   id="message"
+                  name="message"
                   required
                   className="mt-2 min-h-[150px] border-2 rounded-xl"
                   placeholder="Tell me about your project, collaboration idea, or just say hello..."
@@ -118,7 +128,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold mb-1">Email</h4>
-                    <p className="text-muted-foreground">hello@zzzoofia.com</p>
+                    <p className="text-muted-foreground">{CONTACT_EMAIL}</p>
                     <p className="text-sm text-muted-foreground">
                       For collaborations, bookings, and general inquiries
                     </p>

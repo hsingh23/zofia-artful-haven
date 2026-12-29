@@ -3,27 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, Sparkles } from "lucide-react";
+import { CONTACT_EMAIL, mailtoUrl } from "@/lib/mailto";
 
 const EmailSignup = () => {
   const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-
-    setIsLoading(true);
-    
-    // Simulate API call - replace with actual email service integration
-    setTimeout(() => {
-      toast({
-        title: "Welcome to the journey! ✨",
-        description: "You've joined Zoofia's creative community. Expect artistic updates soon!",
-      });
-      setEmail("");
-      setIsLoading(false);
-    }, 1000);
+    window.location.href = mailtoUrl("Join the list", `Please add ${email} to the list.`);
+    toast({
+      title: "One more step ✨",
+      description: `Press send in your email app. If it didn't open, write to ${CONTACT_EMAIL}.`,
+    });
   };
 
   return (
@@ -56,20 +48,12 @@ const EmailSignup = () => {
             />
             <Button 
               type="submit" 
-              disabled={isLoading}
               className="btn-artistic whitespace-nowrap"
             >
-              {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Joining...
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" />
-                  Join List
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4" />
+                Join List
+              </div>
             </Button>
           </form>
           

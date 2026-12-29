@@ -7,7 +7,7 @@ import Home from "./pages/Home";
 import Music from "./pages/Music";
 import Merch from "./pages/Merch";
 import Blog from "./pages/Blog";
-import BlogEdit from "./pages/BlogEdit";
+import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Navigation from "./components/Navigation";
@@ -26,7 +26,7 @@ const App = () => (
           <Route path="/music" element={<Music />} />
           <Route path="/merch" element={<Merch />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/edit" element={<BlogEdit />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
